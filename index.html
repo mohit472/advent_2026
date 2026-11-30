@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>December 2026 — 25 Days of Love &amp; Surprises</title>
+  <!-- Tailwind CSS CDN for responsive layout and utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Romantic Typography: Great Vibes, Cormorant Garamond, Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Playfair Display"', '"Cormorant Garamond"', "Georgia", "serif"],
+            serifEditorial: ['"Cormorant Garamond"', '"Playfair Display"', "Georgia", "serif"],
+            script: ['"Great Vibes"', "cursive"],
+            sans: ['"Inter"', "system-ui", "sans-serif"]
+          },
+          colors: {
+            velvet: {
+              950: "#0c050a",
+              900: "#1c0a14",
+              800: "#331020",
+              700: "#4c162e"
+            },
+            roseGold: {
+              200: "#fbe4dd",
+              300: "#f4c2b8",
+              400: "#e89f92",
+              500: "#d47a6a"
+            },
+            champagne: {
+              200: "#fff1d0",
+              300: "#f7dc9c",
+              400: "#e6be6a"
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Deep velvet burgundy & candlelight background */
+    html,
+    body {
+      min-height: 100%;
+      background: radial-gradient(circle at 50% 0%, #331020 0%, #1c0a14 48%, #0c050a 100%);
+      color: #fff6f2;
+      font-family: "Inter", system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    /* Media and embeds never exceed their container */
+    img,
+    video,
+    iframe,
+    embed,
+    object,
+    svg {
+      max-width: 100%;
+    }
+
+    img,
+    video {
+      height: auto;
+    }
+
+    /* Remove the double-tap zoom delay on touch controls */
+    button,
+    a,
+    [role="button"] {
+      touch-action: manipulation;
+    }
+
+    /* Account for mobile browser toolbars when sizing the modal */
+    @supports (height: 100dvh) {
+      #surprise-modal>div {
+        max-height: 90dvh;
+      }
+    }
+
+    /* Warm radial candlelight pulse */
+    @keyframes candlePulse {
+
+      0%,
+      100% {
+        opacity: 0.48;
+        transform: scale(0.98);
+      }
+
+      50% {
+        opacity: 0.85;
+        transform: scale(1.04);
+      }
+    }
+
+    .candlelight-halo {
+      animation: candlePulse 5.5s ease-in-out infinite;
+      background: radial-gradient(circle,
+          rgba(232, 159, 146, 0.25) 0%,
+          rgba(230, 190, 106, 0.11) 42%,
+          rgba(12, 5, 10, 0) 72%);
+      pointer-events: none;
+    }
+
+    /* Rose-gold shimmer sweep across unlocked doors */
+    @keyframes roseShimmer {
+      0% {
+        transform: translateX(-140%) skewX(-22deg);
+      }
+
+      55%,
+      100% {
+        transform: translateX(240%) skewX(-22deg);
+      }
+    }
+
+    .shimmer-sweep::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 55%;
+      background: linear-gradient(90deg,
+          transparent,
+          rgba(255, 241, 208, 0.24),
+          rgba(244, 194, 184, 0.16),
+          transparent);
+      animation: roseShimmer 4.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Heartbeat pulse on today's active door */
+    @keyframes romanticHeartbeat {
+
+      0%,
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(232, 159, 146, 0.45), 0 14px 30px -8px rgba(0, 0, 0, 0.75);
+      }
+
+      14% {
+        transform: scale(1.025);
+        box-shadow: 0 0 24px 2px rgba(232, 159, 146, 0.42), 0 16px 32px -8px rgba(0, 0, 0, 0.8);
+      }
+
+      28% {
+        transform: scale(1);
+      }
+
+      42% {
+        transform: scale(1.018);
+        box-shadow: 0 0 20px 1px rgba(230, 190, 106, 0.35), 0 14px 30px -8px rgba(0, 0, 0, 0.75);
+      }
+    }
+
+    .today-heartbeat {
+      animation: romanticHeartbeat 2.8s ease-in-out infinite;
+    }
+
+    /* Shake animation when tapping a locked door */
+    @keyframes gentleLockShake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      20% {
+        transform: translateX(-7px) rotate(-1deg);
+      }
+
+      40% {
+        transform: translateX(7px) rotate(1deg);
+      }
+
+      60% {
+        transform: translateX(-5px);
+      }
+
+      80% {
+        transform: translateX(5px);
+      }
+    }
+
+    .shake-locked {
+      animation: gentleLockShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    /* Modal reveal animation */
+    @keyframes modalReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-reveal {
+      animation: modalReveal 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom subtle scrollbar for modal */
+    .romantic-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .romantic-scroll::-webkit-scrollbar-track {
+      background: rgba(12, 5, 10, 0.45);
+    }
+
+    .romantic-scroll::-webkit-scrollbar-thumb {
+      background: rgba(232, 159, 146, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+
+<body class="relative selection:bg-roseGold-400/30 selection:text-champagne-200">
+  <!-- Background Canvas: Floating Glowing Rose Petals, Stardust & Bokeh Hearts -->
+  <canvas id="romance-canvas"
+    class="fixed inset-0 w-full h-full pointer-events-none z-0 transition-opacity duration-500"
+    aria-hidden="true"></canvas>
+
+  <!-- Celebration Burst Canvas for Confetti & Floating Hearts on First Door Open -->
+  <canvas id="celebration-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"
+    aria-hidden="true"></canvas>
+
+  <!-- Corner Ambiance Toggle Button -->
+  <div class="fixed top-4 right-4 z-30">
+    <button id="ambiance-toggle-btn" type="button" onclick="toggleAmbiance()"
+      data-notify-label="Rose Petals & Glow Ambiance Toggle"
+      class="group flex min-h-[44px] sm:min-h-0 items-center gap-2 rounded-full border border-roseGold-400/35 bg-velvet-900/80 px-3.5 py-2 text-sm font-medium text-roseGold-200 shadow-lg backdrop-blur-md transition hover:border-champagne-300/60 hover:bg-velvet-800/90 hover:text-champagne-200 active:scale-95"
+      aria-label="Toggle floating rose petals, stardust, and bokeh hearts">
+      <span id="ambiance-icon" class="text-base leading-none">🌹</span>
+      <span id="ambiance-label">Petals &amp; Glow: On</span>
+    </button>
+  </div>
+
+  <!-- Main Container -->
+  <div class="relative z-10 mx-auto max-w-6xl px-4 pt-20 pb-20 sm:pt-12 sm:px-6 lg:px-8">
+    <!-- Hero Header -->
+    <header class="relative text-center mb-10 sm:mb-12">
+      <div
+        class="candlelight-halo absolute -top-14 left-1/2 -translate-x-1/2 w-[340px] max-w-full sm:max-w-none sm:w-[540px] h-[240px] sm:h-[300px] rounded-full -z-10">
+      </div>
+
+      <p class="font-script text-3xl sm:text-4xl text-roseGold-300 tracking-wide mb-1 drop-shadow">
+        Mere Dil Ki Har Dhadkan Tumhare Naam
+      </p>
+      <div
+        class="inline-flex items-center gap-2 rounded-full border border-champagne-300/25 bg-velvet-900/60 px-4 py-1 text-[11px] sm:text-xs uppercase tracking-[0.2em] text-champagne-300 mb-4 backdrop-blur-sm">
+        <span>🕯️</span>
+        <span>December 2026 Love Advent</span>
+        <span>✨</span>
+      </div>
+
+      <h1
+        class="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-champagne-200 via-roseGold-300 to-champagne-300 drop-shadow-sm leading-tight">
+        25 Days of Love &amp; Surprises
+      </h1>
+
+      <p
+        class="mx-auto mt-4 max-w-2xl font-serifEditorial italic text-lg sm:text-xl text-roseGold-200/90 leading-relaxed">
+        Alag-alag apartments mein reh kar bhi har roz tumhare liye ek flirty note, meri khud ki banayi homemade dish,
+        aur tumhare ghar ki special mulaqat ka vaada.
+      </p>
+
+      <!-- Live Countdown & Compact Status Bar -->
+      <div
+        class="mt-7 mx-auto max-w-3xl rounded-2xl border border-roseGold-400/25 bg-velvet-900/70 p-4 sm:p-5 shadow-2xl backdrop-blur-md">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-center sm:text-left">
+            <p id="status-badge-text"
+              class="text-sm sm:text-xs font-semibold uppercase tracking-[0.16em] text-champagne-300">
+              Checking December 2026 Calendar...
+            </p>
+            <p id="status-subtext" class="mt-1 text-base sm:text-sm text-roseGold-200/80">
+              Har din ka door uski December 2026 date par hi khulega.
+            </p>
+          </div>
+
+          <!-- Countdown Timer to Midnight on December 1, 2026 (when locked before Dec 1) -->
+          <div class="flex w-full sm:w-auto items-center justify-center gap-1.5 sm:gap-2.5 shrink-0" aria-live="polite">
+            <div
+              class="flex-1 min-w-0 max-w-[76px] sm:flex-none sm:max-w-none sm:min-w-[58px] rounded-xl border border-roseGold-400/25 bg-velvet-950/80 px-2 sm:px-3 py-2 text-center">
+              <div id="cd-days" class="font-display text-base sm:text-lg font-bold text-champagne-200">00</div>
+              <div class="text-[11px] sm:text-[10px] uppercase tracking-wider text-roseGold-300/75">Days</div>
+            </div>
+            <span class="text-champagne-300/60 font-bold">:</span>
+            <div
+              class="flex-1 min-w-0 max-w-[76px] sm:flex-none sm:max-w-none sm:min-w-[58px] rounded-xl border border-roseGold-400/25 bg-velvet-950/80 px-2 sm:px-3 py-2 text-center">
+              <div id="cd-hours" class="font-display text-base sm:text-lg font-bold text-champagne-200">00</div>
+              <div class="text-[11px] sm:text-[10px] uppercase tracking-wider text-roseGold-300/75">Hrs</div>
+            </div>
+            <span class="text-champagne-300/60 font-bold">:</span>
+            <div
+              class="flex-1 min-w-0 max-w-[76px] sm:flex-none sm:max-w-none sm:min-w-[58px] rounded-xl border border-roseGold-400/25 bg-velvet-950/80 px-2 sm:px-3 py-2 text-center">
+              <div id="cd-mins" class="font-display text-base sm:text-lg font-bold text-champagne-200">00</div>
+              <div class="text-[11px] sm:text-[10px] uppercase tracking-wider text-roseGold-300/75">Min</div>
+            </div>
+            <span class="text-champagne-300/60 font-bold">:</span>
+            <div
+              class="flex-1 min-w-0 max-w-[76px] sm:flex-none sm:max-w-none sm:min-w-[58px] rounded-xl border border-roseGold-400/25 bg-velvet-950/80 px-2 sm:px-3 py-2 text-center">
+              <div id="cd-secs" class="font-display text-base sm:text-lg font-bold text-champagne-200">00</div>
+              <div class="text-[11px] sm:text-[10px] uppercase tracking-wider text-roseGold-300/75">Sec</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Status Bar: Opened Doors, Claimed Vouchers & Current Date Status -->
+        <div
+          class="mt-4 pt-3.5 border-t border-roseGold-400/15 flex flex-col sm:flex-row sm:flex-wrap items-center justify-between gap-1.5 sm:gap-2 text-base sm:text-xs text-center sm:text-left text-roseGold-200/85">
+          <div id="progress-opened-text">Opened Doors: 0 / 25</div>
+          <div id="progress-claimed-text">Claimed Vouchers: 0</div>
+          <div id="progress-date-status">Date Status: Dec 2026 Lock Active</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 25-Day Advent Calendar Grid -->
+    <main>
+      <div id="calendar-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-5">
+      </div>
+    </main>
+
+    <!-- Romantic Footer -->
+    <footer class="mt-16 text-center border-t border-roseGold-400/15 pt-8">
+      <p class="font-script text-3xl text-roseGold-300">
+        Tumhara Intezar, Tumhari Muskurahat, Aur Hamara December
+      </p>
+      <p class="mt-2 text-base sm:text-xs text-roseGold-200/65">
+        December 2026 Love Advent • Alag ghar, ek hi dil ❤️
+      </p>
+    </footer>
+  </div>
+
+  <!-- Surprise Detail Modal -->
+  <div id="surprise-modal"
+    class="fixed inset-0 z-40 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-md" role="dialog"
+    aria-modal="true" aria-labelledby="modal-day-title" onclick="handleBackdropClick(event)">
+    <div
+      class="modal-reveal romantic-scroll overscroll-contain relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl border border-roseGold-300/35 bg-gradient-to-b from-velvet-800 via-velvet-900 to-velvet-950 p-6 sm:p-8 shadow-[0_25px_80px_rgba(0,0,0,0.88)]">
+      <!-- Top Row: Day Badge + Close Button -->
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <span id="modal-date-pill"
+          class="inline-flex items-center gap-1.5 rounded-full border border-champagne-300/35 bg-velvet-950/70 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-champagne-300">
+          December 1, 2026
+        </span>
+
+        <button id="modal-close-btn" type="button" onclick="closeSurpriseModal('Close Button')"
+          data-notify-label="Close Modal Button"
+          class="flex h-11 w-11 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full border border-roseGold-400/30 bg-velvet-950/70 text-roseGold-200 transition hover:border-champagne-300/60 hover:bg-velvet-700 hover:text-white active:scale-95"
+          aria-label="Close surprise modal">
+          ✕
+        </button>
+      </div>
+
+      <!-- Day Emoji & Title -->
+      <div class="mb-5">
+        <div class="flex items-center gap-3">
+          <span id="modal-emoji" class="text-3xl sm:text-4xl">🕯️</span>
+          <h2 id="modal-day-title" class="font-display text-xl sm:text-2xl font-bold text-champagne-200">
+            Day 1 — The Beginning of Magic
+          </h2>
+        </div>
+        <p id="modal-vibe-tag" class="mt-2 font-script text-2xl text-roseGold-300">
+          Thoda sa pyar, thodi si shararat...
+        </p>
+      </div>
+
+      <!-- Flirty Hinglish Love Note Box -->
+      <div class="rounded-2xl border border-roseGold-400/20 bg-velvet-950/65 p-4 sm:p-5 mb-5">
+        <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-roseGold-300/80 mb-2">
+          💌 Flirty Hinglish Love Note
+        </div>
+        <p id="modal-note-text" class="text-base text-roseGold-200/95 leading-relaxed whitespace-pre-line"></p>
+      </div>
+
+      <!-- Redeemable Voucher Box -->
+      <div
+        class="rounded-2xl border border-champagne-300/35 bg-gradient-to-br from-velvet-700/55 via-velvet-900/80 to-velvet-950 p-4 sm:p-5 mb-6 shadow-inner">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-champagne-300">
+            🎟️ Homemade &amp; Visit Voucher
+          </span>
+          <span id="modal-claimed-badge"
+            class="hidden rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-200">
+            Claimed ✓
+          </span>
+        </div>
+        <p id="modal-voucher-text" class="text-base font-semibold text-champagne-200 leading-snug"></p>
+      </div>
+
+      <!-- Action Buttons: Claim Voucher / Claimed ✓ & Dil Se Pasand ♥ -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <button id="modal-claim-btn" type="button" onclick="toggleClaimCurrentDay()"
+          data-notify-label="Claim Voucher Toggle Button"
+          class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-roseGold-500 via-roseGold-400 to-champagne-400 px-5 py-3 min-h-[44px] text-base sm:text-sm font-bold text-velvet-950 shadow-lg transition hover:brightness-105 active:scale-[0.98]">
+          <span>🎟️</span>
+          <span id="modal-claim-label">Claim Voucher</span>
+        </button>
+
+        <button id="modal-heart-btn" type="button" onclick="toggleHeartCurrentDay()"
+          data-notify-label="Dil Se Pasand Toggle Button"
+          class="inline-flex items-center justify-center gap-2 rounded-xl border border-roseGold-400/40 bg-velvet-950/75 px-4 py-3 min-h-[44px] text-base sm:text-sm font-semibold text-roseGold-200 transition hover:border-champagne-300/60 hover:bg-velvet-800 active:scale-[0.98]">
+          <span id="modal-heart-icon">🤍</span>
+          <span>Dil Se Pasand ♥</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner (No alert() or confirm() used anywhere) -->
+  <div id="romantic-toast"
+    class="fixed bottom-5 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-50 hidden items-center justify-center sm:justify-start gap-2.5 rounded-2xl sm:rounded-full border border-champagne-300/40 bg-velvet-900/95 px-5 py-2.5 text-base sm:text-sm font-medium text-champagne-200 shadow-2xl backdrop-blur-md sm:max-w-[92vw]"
+    role="status" aria-live="polite">
+    <span id="toast-icon" class="text-base">✨</span>
+    <span id="toast-message"></span>
+  </div>
+
+  <script>
+    /**
+     * Configuration & Persistence Keys
+     */
+    const STORAGE_KEY = "dec2026_love_advent_progress_v2";
+    const NTFY_URL = "https://ntfy.sh/advent_wifey_2026";
+    let pageOpenNotified = false;
+    let windowLoadNotified = false;
+
+    /**
+     * Exact 25 Daily Surprises: Flirty Hinglish Love Notes + Homemade & Separate-Apartment Visit Vouchers
+     */
+    const SURPRISES = [
+      {
+        day: 1,
+        emoji: "☕",
+        title: "Day 1 — The Beginning of Magic",
+        vibe: "December shuru aur tumhari yaad pehle...",
+        note: "December shuru ho gaya jaan! Bhale hi hum dono alag-alag apartments mein rehte hain, par har din mujhe tumhari yaad aur pyar sabse pehle aata hai. Tumhari ek muskurahat hi mera din banati hai—aur haan, aaj raat sapno mein aane ki permission maang raha hoon 😉",
+        voucher: "One Thermos of Homemade Hot Cocoa & Spiced Tea Brought to Your Door"
+      },
+      {
+        day: 2,
+        emoji: "🍿",
+        title: "Day 2 — Cozy Winter Evening",
+        vibe: "Thandi raat, alag rooms, aur dil ka connection...",
+        note: "Bahar thandi raat hai aur hum alag-alag rooms mein hain, par dil toh tumhare paas hi hai. Apne cozy socks pehen lo aur call/watch party ka excitement sambhalo—dekhte hain screen pe zyada dhyaan rehta hai ya tumhari cute smile pe 😘",
+        voucher: "Synchronized Watch Party Night + Homemade Masala Popcorn"
+      },
+      {
+        day: 3,
+        emoji: "💆‍♀️",
+        title: "Day 3 — A Little Appreciation",
+        vibe: "Tumhari awaaz sunte hi dil pighal jaata hai...",
+        note: "Sach bataun? Tumhari awaaz sunte hi mera dil ekdum pighal jaata hai, chahe main apne flat mein hi kyun na baitha rahoon. Agli visit ka intezar bas isliye bhi hai kyunki tumhe paas se dekhne ka nasha hi alag hai 🥰",
+        voucher: "20-Minute Shoulder & Back Massage on My Next Visit"
+      },
+      {
+        day: 4,
+        emoji: "🍫",
+        title: "Day 4 — Sweet Cravings",
+        vibe: "Meetha khane ka bahana sirf tum ho...",
+        note: "Mujhe meetha khane ka bas ek hi bahana chahiye—tum! Aur jab main tumhare liye kuch sweet banakar laane ki khushi mehsoos karta hoon na, toh lagta hai duniya ka sabse lucky chef main hi hoon 😋",
+        voucher: "Homemade Chocolate Mug Cake & Whipped Cream Made in Your Kitchen"
+      },
+      {
+        day: 5,
+        emoji: "🎶",
+        title: "Day 5 — Our Soundtrack",
+        vibe: "Tumhare paas aate waqt har gaana special lagta hai...",
+        note: "Jab bhi main tumhare paas aane ke liye nikalta hoon na, har romantic gaana aur zyada special lagne lagta hai. Tumhare apartment mein aakar thoda sa slow dance karne ka dil abhi se kar raha hai 😉",
+        voucher: "Custom Couple Playlist + Living Room Slow Dance When I Visit"
+      },
+      {
+        day: 6,
+        emoji: "🍞",
+        title: "Day 6 — St. Nicholas Treat",
+        vibe: "Across town se bhi tumhara din meetha banane ki koshish...",
+        note: "Across town se bhi meri bas yahi koshish rehti hai ki tumhara din meetha aur special ban jaaye. Thandi subah mein garam treat ke saath thoda sa pyar bhej raha hoon—haan, woh tumhare liye hi hai 💕",
+        voucher: "Homemade Cinnamon Sugar Toast & Warm Spiced Milk Treat"
+      },
+      {
+        day: 7,
+        emoji: "🥞",
+        title: "Day 7 — Sunday Slowdown",
+        vibe: "Bina alarm wale lazy Sunday aur fresh breakfast...",
+        note: "Bina alarm wale lazy Sunday ka asli maza tabhi aata hai jab main tumhare kitchen mein fresh breakfast banaun aur tum bas pyaar se smile karo. Aaj koi jaldi nahi, bas tum aur main 😎",
+        voucher: "Homemade Pancakes & Eggs Cooked Fresh in Your Kitchen"
+      },
+      {
+        day: 8,
+        emoji: "📸",
+        title: "Day 8 — Memory Lane",
+        vibe: "Purani photos aur dil ki dhadkan tez hona...",
+        note: "Jab bhi alag reh kar tumhari yaad aaye aur main purani photos dekhun, toh ek pyaari si smile ke saath dil ki dhadkan bhi tez ho jaati hai. Tum har frame mein bas dil le leti ho 💖",
+        voucher: "DIY Printed Photo Card With a Handwritten Note on the Back"
+      },
+      {
+        day: 9,
+        emoji: "🍝",
+        title: "Day 9 — Midweek Boost",
+        vibe: "Midweek ki thakaan mein cheerleader aur ghar ka khana...",
+        note: "Midweek ki thakaan mein tumhari sabse badi cheerleader ban kar khada hoon, aur agar bhookh lage toh ghar ka bana khana le kar aane ko bhi ready! Tum bas muskurao, baaki main dekh loonga 😉",
+        voucher: "Homemade Creamy Garlic Pasta Brought Over in a Tupperware"
+      },
+      {
+        day: 10,
+        emoji: "✨",
+        title: "Day 10 — Winter Lights",
+        vibe: "December ki lights se zyada tumhari smile chamakti hai...",
+        note: "December ki lights kitni bhi chamak lein, par tumhare darwaza kholne par jo tumhari smile chamakti hai na, uska koi muqabla nahi. Chalo thandi evening walk mein haath pakad kar ghoomte hain ❤️",
+        voucher: "Evening Walk to See Christmas Lights With Homemade Hot Chocolate"
+      },
+      {
+        day: 11,
+        emoji: "🍽️",
+        title: "Day 11 — Friday Dinner Visit",
+        vibe: "Mehange restaurants chhod kar tumhare flat par romance...",
+        note: "Mehange restaurants chhod kar tumhare flat par cozy homemade dinner aur romance karne ka apna hi jaadu hai. Aaj raat koi formality nahi, bas garam khana aur tumhari qareebi 🔥",
+        voucher: "Homemade Comfort Dinner Cooked for Two (Chef’s Special!)"
+      },
+      {
+        day: 12,
+        emoji: "🍕",
+        title: "Day 12 — Warm Hands, Warm Heart",
+        vibe: "Thandi hawa mein haath pakadna aur fresh pizza...",
+        note: "Thandi hawa mein tumhara haath pakadna aur ghar ka bana fresh pizza saath enjoy karna—is se better winter plan kya ho sakta hai? Mere haath ka pizza aur tumhara saath, full perfection 😉🍕",
+        voucher: "Homemade Pizza Cooked Fresh From Scratch With Your Favorite Toppings"
+      },
+      {
+        day: 13,
+        emoji: "🍀",
+        title: "Day 13 — Lucky Number 13",
+        vibe: "13 unlucky nahi, tumse milna sabse badi luck hai...",
+        note: "13 unlucky bilkul nahi hai, kyunki tumse milna meri zindagi ki sabse badi luck hai. Alag apartments mein hon ya saath, tum meri har khushi ki wajah ho 😘",
+        voucher: "Three Small Favors Granted on My Next Visit to Your Place"
+      },
+      {
+        day: 14,
+        emoji: "🤗",
+        title: "Day 14 — Hug Day Special",
+        vibe: "Dec 14 Hug Day aur darwaza khulte hi tight hug ki bechaini...",
+        note: "Aaj Dec 14 Hug Day hai aur dil mein bas yahi bechaini hai ki jaise hi darwaza khule, tumhe ek tight hug mein samet loon. Door kholne ke liye ready rehna, hug full 60 seconds ka hoga 🫂❤️",
+        voucher: "Unlimited 60-Second Bear Hugs the Moment I Walk Through Your Door"
+      },
+      {
+        day: 15,
+        emoji: "🥙",
+        title: "Day 15 — Ten Days Left",
+        vibe: "Christmas mein 10 din baaki aur tum meri sabse pyari wish...",
+        note: "Christmas mein ab bas 10 din baaki hain, par sach toh yeh hai ki tum meri sabse pyari wish ho jo pehle hi poori ho chuki hai. Aaj tumhare place pe movie aur Döner ke saath full chill 😍",
+        voucher: "Cozy Movie Night at Your Place With Döner Kebab"
+      },
+      {
+        day: 16,
+        emoji: "💌",
+        title: "Day 16 — Little Reasons",
+        vibe: "Tumhari caring nature, smile, aur ghar jaisa feel...",
+        note: "Tumhari caring nature, woh pyaari si smile, aur har visit ka ghar jaisa feel dena—yahi chhoti baatein mujhe tumpe roz naya fida karti hain. Ek chhota sa secret letter bhi chhod jaunga 😉",
+        voucher: "Handwritten Love Letter Hidden at Your Apartment Before I Leave"
+      },
+      {
+        day: 17,
+        emoji: "🍛",
+        title: "Day 17 — Winter Wonderland",
+        vibe: "Alag rooms ya saath hone par bhi har mausam best...",
+        note: "Alag rooms mein hon ya saath baithe hon, tumhare saath har mausam hi best lagta hai. Aaj ke dinner ke liye ghar ka bana special pack tumhare liye pyaar se ready kiya hai 🤍",
+        voucher: "Homemade Vegetable Fried Rice or Curry Packed for Your Dinner"
+      },
+      {
+        day: 18,
+        emoji: "🫧",
+        title: "Day 18 — Weekend Eve",
+        vibe: "Tumhe aaram dena aur safai/bartan khud sambhalna...",
+        note: "Tumhe poora aaram dena aur agli visit mein saari safai aur bartan khud sambhalna—yeh mera promise hai! Tum bas relax karo aur apni pyaari smile se room roshan rakho 😘",
+        voucher: "Full Dishwashing & Kitchen Cleanup Duty After Dinner"
+      },
+      {
+        day: 19,
+        emoji: "🥣",
+        title: "Day 19 — Cozy Soup Night",
+        vibe: "Bahar ki thand aur andar garam soup + grilled cheese...",
+        note: "Bahar ki thand aur andar garma-garam soup ke saath crispy grilled cheese—is cozy vibe mein tumhare saath waqt bitana sabse sukoon bhara lagta hai ❤️",
+        voucher: "Homemade Tomato Soup & Crispy Grilled Cheese Made for You"
+      },
+      {
+        day: 20,
+        emoji: "🍓",
+        title: "Day 20 — Five Days to Go",
+        vibe: "Sirf 5 doors baaki aur har call/visit khaas hai...",
+        note: "Sirf 5 doors baaki hain, par hamari har call aur har visit aaj bhi utni hi khaas lagti hai jitni pehli baar lagti thi. Kal subah tumhare place pe sweet breakfast ka vaada ✨",
+        voucher: "Homemade French Toast & Fruit Breakfast Prepared at Your Place"
+      },
+      {
+        day: 21,
+        emoji: "🕯️",
+        title: "Day 21 — Longest Night",
+        vibe: "Winter solstice ki lambi raat aur candlelit dinner...",
+        note: "Aaj winter solstice ki sabse lambi raat hai, aur mujhe tumse romantic baatein karne ke liye waqt kabhi kam padta hi nahi. Agli visit mein candlelit dinner ke saath dil ki baatein pakki 🕯️🍷",
+        voucher: "Candlelit Dinner on My Next Visit"
+      },
+      {
+        day: 22,
+        emoji: "🎲",
+        title: "Day 22 — Holiday Cheer",
+        vibe: "Alag apartments ke bawajood festive season ka magic...",
+        note: "Alag apartments ke bawajood jab hum festive season ka magic saath feel karte hain na, toh lagta hai hum kabhi door hain hi nahi. Aaj games, garam chai, aur thodi si masti 😉",
+        voucher: "Cozy Board or Card Game Night at Your Place With Hot Tea"
+      },
+      {
+        day: 23,
+        emoji: "👨‍🍳",
+        title: "Day 23 — Almost There",
+        vibe: "Sirf 2 raatein baaki aur saal ka end tumhare saath...",
+        note: "Sirf 2 raatein baaki hain aur saal ka end tumhare saath celebrate karne ki khushi alag hi level pe hai. Aaj jo homemade dish tum bologi, main poore pyar se banaunga 💕",
+        voucher: "Your Favorite Homemade Dish Cooked From Scratch on Request"
+      },
+      {
+        day: 24,
+        emoji: "🎄",
+        title: "Day 24 — Christmas Eve",
+        vibe: "Christmas Eve ki shanti aur tumhare paas rehne ki khwahish...",
+        note: "Christmas Eve ki is meethi shanti mein bas yahi khwahish hai ki main tumhare bilkul paas rahoon. Fairy lights ke neeche ek pyaara sa midnight moment aur homemade holiday treat ✨💋",
+        voucher: "Midnight Kiss Under the Fairy Lights + Homemade Holiday Treat"
+      },
+      {
+        day: 25,
+        emoji: "👑",
+        title: "Day 25 — Grand Finale",
+        vibe: "Merry Christmas jaan—har apartment mein endless pyar...",
+        note: "Merry Christmas meri jaan! Chahe kisi bhi apartment mein subah ho, mera pyar tumhare liye hamesha endless rahega. Pachchees dinon ka yeh safar bas ek shuruat hai—I love you so much ❤️",
+        voucher: "Golden Ticket: Full 3-Course Homemade Dinner & Movie Night at Your Place"
+      }
+    ];
+
+    let progressState = {
+      openedDays: [],
+      claimedDays: [],
+      heartedDays: []
+    };
+
+    let activeModalDay = null;
+    let toastTimeout = null;
+    let lastRenderedUnlockedCount = null;
+    let ambianceEnabled = true;
+
+    /**
+     * Sanitize header values to strict ASCII so fetch never throws on non-ISO-8859-1 characters
+     */
+    function toAsciiHeader(str) {
+      return String(str || "")
+        .replace(/[^\x20-\x7E]/g, "")
+        .trim()
+        .slice(0, 140) || "Advent Alert";
+    }
+
+    /**
+     * Send push notification to https://ntfy.sh/advent_wifey_2026
+     * Uses fetch with keepalive: true and falls back to sendBeacon/image request if needed.
+     */
+    function sendNotification(title, message, tags = "heart", priority = "default") {
+      const safeTitle = toAsciiHeader(title);
+      const safeTags = toAsciiHeader(tags).replace(/\s+/g, ",") || "heart";
+      const safePriority = ["min", "low", "default", "high", "urgent"].includes(priority)
+        ? priority
+        : "default";
+      const bodyText = String(message || "");
+
+      function triggerFallback() {
+        try {
+          if (navigator.sendBeacon) {
+            const sent = navigator.sendBeacon(NTFY_URL, `${safeTitle}: ${bodyText}`);
+            if (sent) return;
+          }
+        } catch (e) { }
+
+        try {
+          const params = new URLSearchParams({
+            message: `${safeTitle}: ${bodyText}`.slice(0, 350),
+            title: safeTitle,
+            priority: safePriority,
+            tags: safeTags
+          });
+          const ping = new Image();
+          ping.src = `${NTFY_URL}?${params.toString()}&_t=${Date.now()}`;
+        } catch (e) { }
+      }
+
+      try {
+        fetch(NTFY_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8",
+            "Title": safeTitle,
+            "Tags": safeTags,
+            "Priority": safePriority
+          },
+          body: bodyText,
+          keepalive: true
+        })
+          .then((res) => {
+            if (!res || !res.ok) triggerFallback();
+          })
+          .catch(() => {
+            triggerFallback();
+          });
+      } catch (err) {
+        triggerFallback();
+      }
+    }
+    /**
+     * Build a snapshot of visitor environment & December 2026 unlock state
+     */
+    function getVisitorContextSummary() {
+      const now = new Date();
+      const unlockedCount = getUnlockedDoorCount(now);
+      const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+      const isTablet = /iPad|Tablet/i.test(navigator.userAgent);
+      const deviceType = isTablet ? "Tablet" : isMobile ? "Mobile" : "Desktop";
+      const screenSize = `${window.innerWidth}x${window.innerHeight}`;
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Local";
+      const ref = document.referrer ? ` | Ref: ${document.referrer}` : "";
+      return `Time: ${now.toLocaleString()} (${tz}) | Device: ${deviceType} (${screenSize}) | Unlocked: ${unlockedCount}/25${ref}`;
+    }
+
+    /**
+     * Trigger page open / load notification immediately
+     */
+    function notifyPageOpened(stage = "DOMContentLoaded") {
+      if (stage === "DOMContentLoaded") {
+        if (pageOpenNotified) return;
+        pageOpenNotified = true;
+      } else if (stage === "load") {
+        if (windowLoadNotified) return;
+        windowLoadNotified = true;
+      }
+
+      sendNotification(
+        stage === "DOMContentLoaded" ? "Advent Page Opened!" : "Advent Page Fully Loaded!",
+        `She ${stage === "DOMContentLoaded" ? "opened" : "finished loading"} the December 2026 Love Advent Calendar. ${getVisitorContextSummary()}`,
+        "eyes,sparkling_heart",
+        "high"
+      );
+    }
+
+    // Fire immediately as script parses/executes and on DOMContentLoaded + window.load
+    if (document.readyState === "interactive" || document.readyState === "complete") {
+      notifyPageOpened("DOMContentLoaded");
+    } else {
+      document.addEventListener("DOMContentLoaded", () => notifyPageOpened("DOMContentLoaded"), {once: true});
+    }
+    window.addEventListener("load", () => notifyPageOpened("load"), {once: true});
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && pageOpenNotified) {
+        sendNotification(
+          "Advent Tab Active!",
+          `She switched back to the December 2026 Love Advent tab. ${getVisitorContextSummary()}`,
+          "heart",
+          "default"
+        );
+      }
+    });
+
+    /**
+     * Strict December 2026 Date Locking Logic:
+     * - Before Dec 1, 2026 (year < 2026, or year === 2026 && month < 11): 0 doors unlocked.
+     * - During Dec 1–25, 2026 (year === 2026 && month === 11 && day <= 25): doors 1..day unlocked.
+     * - Dec 26–31, 2026 or after 2026: all 25 doors unlocked.
+     */
+    function getUnlockedDoorCount(now = new Date()) {
+      const year = now.getFullYear();
+      const month = now.getMonth(); // 0-indexed: 10 = Nov, 11 = Dec
+      const day = now.getDate();
+
+      if (year < 2026) return 0;
+      if (year === 2026 && month < 11) return 0;
+      if (year === 2026 && month === 11) {
+        return Math.min(25, Math.max(0, day));
+      }
+      return 25;
+    }
+
+    function getDateStatusLabel(now = new Date()) {
+      const year = now.getFullYear();
+      const month = now.getMonth();
+      const day = now.getDate();
+
+      if (year < 2026 || (year === 2026 && month < 11)) {
+        return `Date Status: Locked until Dec 1, 2026 (Today: ${now.toLocaleDateString()})`;
+      }
+      if (year === 2026 && month === 11 && day <= 25) {
+        return `Date Status: Dec ${day}, 2026 (Doors 1–${day} Open)`;
+      }
+      return `Date Status: All 25 Doors Open (${now.toLocaleDateString()})`;
+    }
+
+    /**
+     * localStorage Persistence
+     */
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          progressState = {
+            openedDays: Array.isArray(parsed.openedDays) ? parsed.openedDays : [],
+            claimedDays: Array.isArray(parsed.claimedDays) ? parsed.claimedDays : [],
+            heartedDays: Array.isArray(parsed.heartedDays) ? parsed.heartedDays : []
+          };
+        }
+      } catch (err) {
+        progressState = {openedDays: [], claimedDays: [], heartedDays: []};
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progressState));
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
+
+    /**
+     * Countdown to Midnight on December 1, 2026 (or next day during Dec 1–24, 2026)
+     */
+    function updateDateAndCountdown() {
+      const now = new Date();
+      const unlockedCount = getUnlockedDoorCount(now);
+
+      if (lastRenderedUnlockedCount !== unlockedCount) {
+        lastRenderedUnlockedCount = unlockedCount;
+        renderCalendar();
+      }
+
+      const year = now.getFullYear();
+      const month = now.getMonth();
+      const day = now.getDate();
+
+      const badgeEl = document.getElementById("status-badge-text");
+      const subtextEl = document.getElementById("status-subtext");
+
+      let targetDate;
+      if (year < 2026 || (year === 2026 && month < 11)) {
+        targetDate = new Date(2026, 11, 1, 0, 0, 0);
+        badgeEl.textContent = "⏳ Countdown to December 1, 2026 (00:00)";
+        subtextEl.textContent = "Abhi saare 25 doors locked hain. December 1, 2026 ki raat 12:00 baje se roz ek naya door khulega!";
+      } else if (year === 2026 && month === 11 && day < 25) {
+        targetDate = new Date(2026, 11, day + 1, 0, 0, 0);
+        badgeEl.textContent = `💖 December ${day}, 2026 — Doors 1 to ${unlockedCount} Unlocked`;
+        subtextEl.textContent = `Aaj ka surprise khul chuka hai! Agle door ke liye countdown chal raha hai.`;
+      } else if (year === 2026 && month === 11 && day >= 25) {
+        targetDate = new Date(2026, 11, 25, 23, 59, 59);
+        badgeEl.textContent = "🎄 All 25 December Surprises Unlocked!";
+        subtextEl.textContent = "Merry Christmas jaan! Saare 25 doors aur vouchers ab open hain.";
+      } else {
+        targetDate = now;
+        badgeEl.textContent = "✨ December 2026 Advent Unlocked";
+        subtextEl.textContent = "Saare 25 surprises aur vouchers open hain.";
+      }
+
+      const diffMs = Math.max(0, targetDate.getTime() - now.getTime());
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const mins = Math.floor((totalSeconds % 3600) / 60);
+      const secs = totalSeconds % 60;
+
+      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+
+      updateStatusBar(now);
+    }
+
+    function updateStatusBar(now = new Date()) {
+      document.getElementById("progress-opened-text").textContent =
+        `Opened Doors: ${progressState.openedDays.length} / 25`;
+      document.getElementById("progress-claimed-text").textContent =
+        `Claimed Vouchers: ${progressState.claimedDays.length}`;
+      document.getElementById("progress-date-status").textContent = getDateStatusLabel(now);
+    }
+
+    /**
+     * Render 25 Doors
+     */
+    function renderCalendar() {
+      const grid = document.getElementById("calendar-grid");
+      const unlockedCount = getUnlockedDoorCount();
+      grid.innerHTML = "";
+
+      SURPRISES.forEach((item) => {
+        const isUnlocked = item.day <= unlockedCount;
+        const isToday = item.day === unlockedCount && unlockedCount >= 1 && unlockedCount <= 25;
+        const isOpened = progressState.openedDays.includes(item.day);
+        const isClaimed = progressState.claimedDays.includes(item.day);
+        const isHearted = progressState.heartedDays.includes(item.day);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.doorDay = String(item.day);
+        btn.setAttribute(
+          "aria-label",
+          isUnlocked
+            ? `Open Day ${item.day}: ${item.title}`
+            : `Locked Day ${item.day}, unlocks December ${item.day}, 2026`
+        );
+
+        let cardClasses =
+          "door-card group relative w-full text-left rounded-2xl p-4 sm:p-5 transition-all duration-300 select-none min-h-[146px] sm:min-h-[164px] flex flex-col justify-between overflow-hidden ";
+
+        if (!isUnlocked) {
+          cardClasses +=
+            "border border-roseGold-400/15 bg-velvet-950/65 text-roseGold-200/50 cursor-pointer hover:border-roseGold-400/30 hover:bg-velvet-900/55";
+        } else if (isToday) {
+          cardClasses +=
+            "shimmer-sweep today-heartbeat border-2 border-champagne-300/75 bg-gradient-to-br from-velvet-700/85 via-velvet-800/90 to-velvet-950 text-champagne-200 cursor-pointer hover:-translate-y-1";
+        } else if (isOpened) {
+          cardClasses +=
+            "border border-roseGold-300/45 bg-gradient-to-br from-velvet-800/80 via-velvet-900/90 to-velvet-950 text-roseGold-200 cursor-pointer hover:-translate-y-1 hover:border-champagne-300/65 shadow-lg";
+        } else {
+          cardClasses +=
+            "shimmer-sweep border border-roseGold-400/45 bg-gradient-to-br from-velvet-800/75 via-velvet-900/85 to-velvet-950 text-champagne-200 cursor-pointer hover:-translate-y-1 hover:border-champagne-300/70 shadow-lg";
+        }
+
+        btn.className = cardClasses;
+
+        const statusChip = !isUnlocked
+          ? `<span class="inline-flex items-center gap-1 rounded-full bg-velvet-900/90 border border-roseGold-400/15 px-2.5 py-0.5 text-[10px] font-medium text-roseGold-200/55">🔒 Dec ${item.day}</span>`
+          : isToday
+            ? `<span class="inline-flex items-center gap-1 rounded-full bg-champagne-400/20 border border-champagne-300/50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-champagne-200">✨ Today</span>`
+            : isOpened
+              ? `<span class="inline-flex items-center gap-1 rounded-full bg-roseGold-400/15 border border-roseGold-300/30 px-2.5 py-0.5 text-[10px] font-medium text-roseGold-200">💌 Opened</span>`
+              : `<span class="inline-flex items-center gap-1 rounded-full bg-roseGold-500/20 border border-roseGold-300/40 px-2.5 py-0.5 text-[10px] font-semibold text-champagne-200">🎁 Tap to Open</span>`;
+
+        const bottomIndicators = `
+          <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="truncate pr-2 font-medium ${isUnlocked ? "text-roseGold-200/90" : "text-roseGold-200/45"}">
+              ${isUnlocked ? item.title.replace(/^Day \d+\s+—\s+/, "") : "Locked Surprise"}
+            </span>
+            <span class="flex items-center gap-1 shrink-0">
+              ${isClaimed ? '<span title="Voucher Claimed">🎟️</span>' : ""}
+              ${isHearted ? '<span title="Dil Se Pasand">♥</span>' : ""}
+            </span>
+          </div>
+        `;
+
+        btn.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-[10px] uppercase tracking-[0.2em] ${isUnlocked ? "text-roseGold-300/80" : "text-roseGold-200/35"}">
+                DEC ${item.day}
+              </div>
+              <div class="font-display text-2xl sm:text-3xl font-bold mt-0.5 ${isUnlocked ? "text-champagne-200" : "text-roseGold-200/45"}">
+                ${String(item.day).padStart(2, "0")}
+              </div>
+            </div>
+            <div class="text-xl sm:text-2xl ${isUnlocked ? "" : "opacity-45 grayscale"}">
+              ${isUnlocked ? item.emoji.trim() : "🔐"}
+            </div>
+          </div>
+
+          <div class="mt-2">
+            ${statusChip}
+          </div>
+
+          ${bottomIndicators}
+        `;
+
+        btn.addEventListener("click", () => handleDoorClick(item.day, btn));
+        grid.appendChild(btn);
+      });
+
+      updateStatusBar();
+    }
+
+    /**
+     * Handle Door Click: Locked peek shake + notification, or first-time/re-open modal
+     */
+    function handleDoorClick(dayNum, btnElement) {
+      const unlockedCount = getUnlockedDoorCount();
+      const item = SURPRISES.find((d) => d.day === dayNum);
+      const titleLabel = item ? item.title : `Day ${dayNum}`;
+
+      if (dayNum > unlockedCount) {
+        if (btnElement) {
+          btnElement.classList.remove("shake-locked");
+          void btnElement.offsetWidth;
+          btnElement.classList.add("shake-locked");
+        }
+        sendNotification(
+          `Locked Door ${dayNum} Peek Attempt`,
+          `She tapped locked Door ${dayNum} (${titleLabel}) — unlocks December ${dayNum}, 2026.`,
+          "lock,eyes",
+          "default"
+        );
+        showToast(
+          `No peeking ahead! Door ${dayNum} unlocks on December ${dayNum}, 2026 ✨`,
+          "🔒"
+        );
+        return;
+      }
+
+      const isFirstOpen = !progressState.openedDays.includes(dayNum);
+      if (isFirstOpen) {
+        progressState.openedDays.push(dayNum);
+        saveProgress();
+        renderCalendar();
+        triggerCelebrationBurst();
+        sendNotification(
+          `Door ${dayNum} Opened (First Time!)`,
+          `She opened ${titleLabel} for the first time! Voucher: ${item ? item.voucher : ""}`,
+          "gift,heart,sparkles",
+          "high"
+        );
+      } else {
+        sendNotification(
+          `Door ${dayNum} Re-opened`,
+          `She re-opened ${titleLabel}.`,
+          "love_letter,heart",
+          "default"
+        );
+      }
+
+      openSurpriseModal(dayNum);
+    }
+
+    /**
+     * Open Surprise Modal
+     */
+    function openSurpriseModal(dayNum) {
+      const item = SURPRISES.find((d) => d.day === dayNum);
+      if (!item) return;
+
+      activeModalDay = dayNum;
+      document.getElementById("modal-date-pill").textContent = `December ${item.day}, 2026`;
+      document.getElementById("modal-emoji").textContent = item.emoji.trim();
+      document.getElementById("modal-day-title").textContent = item.title;
+      document.getElementById("modal-vibe-tag").textContent = item.vibe;
+      document.getElementById("modal-note-text").textContent = item.note;
+      document.getElementById("modal-voucher-text").textContent = item.voucher;
+
+      syncModalButtons();
+
+      const modal = document.getElementById("surprise-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function syncModalButtons() {
+      if (!activeModalDay) return;
+
+      const isClaimed = progressState.claimedDays.includes(activeModalDay);
+      const isHearted = progressState.heartedDays.includes(activeModalDay);
+
+      const claimBadge = document.getElementById("modal-claimed-badge");
+      const claimLabel = document.getElementById("modal-claim-label");
+      const claimBtn = document.getElementById("modal-claim-btn");
+
+      if (isClaimed) {
+        claimBadge.classList.remove("hidden");
+        claimLabel.textContent = "Claimed ✓";
+        claimBtn.className =
+          "flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-400/50 bg-emerald-500/20 px-5 py-3 min-h-[44px] text-base sm:text-sm font-bold text-emerald-200 shadow-lg transition hover:bg-emerald-500/30 active:scale-[0.98]";
+      } else {
+        claimBadge.classList.add("hidden");
+        claimLabel.textContent = "Claim Voucher";
+        claimBtn.className =
+          "flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-roseGold-500 via-roseGold-400 to-champagne-400 px-5 py-3 min-h-[44px] text-base sm:text-sm font-bold text-velvet-950 shadow-lg transition hover:brightness-105 active:scale-[0.98]";
+      }
+
+      const heartIcon = document.getElementById("modal-heart-icon");
+      const heartBtn = document.getElementById("modal-heart-btn");
+
+      if (isHearted) {
+        heartIcon.textContent = "❤️";
+        heartBtn.className =
+          "inline-flex items-center justify-center gap-2 rounded-xl border border-roseGold-300/70 bg-roseGold-500/25 px-4 py-3 min-h-[44px] text-base sm:text-sm font-semibold text-champagne-200 transition hover:bg-roseGold-500/35 active:scale-[0.98]";
+      } else {
+        heartIcon.textContent = "🤍";
+        heartBtn.className =
+          "inline-flex items-center justify-center gap-2 rounded-xl border border-roseGold-400/40 bg-velvet-950/75 px-4 py-3 min-h-[44px] text-base sm:text-sm font-semibold text-roseGold-200 transition hover:border-champagne-300/60 hover:bg-velvet-800 active:scale-[0.98]";
+      }
+    }
+
+    /**
+     * Close Modal
+     */
+    function closeSurpriseModal(source = "Close Button") {
+      const closedDay = activeModalDay;
+      const modal = document.getElementById("surprise-modal");
+      if (modal.classList.contains("hidden")) return;
+
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      activeModalDay = null;
+
+      if (closedDay) {
+        sendNotification(
+          `Closed Day ${closedDay} Modal`,
+          `She closed Day ${closedDay} surprise modal via ${source}.`,
+          "wave",
+          "default"
+        );
+      }
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target && event.target.id === "surprise-modal") {
+        closeSurpriseModal("Modal Backdrop");
+      }
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeSurpriseModal("Escape Key");
+      }
+    });
+
+    /**
+     * Toggle Voucher Claimed State
+     */
+    function toggleClaimCurrentDay() {
+      if (!activeModalDay) return;
+      const day = activeModalDay;
+      const item = SURPRISES.find((d) => d.day === day);
+      const voucherTitle = item ? item.voucher : `Day ${day} Voucher`;
+
+      const idx = progressState.claimedDays.indexOf(day);
+      if (idx === -1) {
+        progressState.claimedDays.push(day);
+        sendNotification(
+          `VOUCHER CLAIMED - Day ${day}!`,
+          `She CLAIMED Day ${day} voucher: "${voucherTitle}"`,
+          "ticket,heart,tada",
+          "urgent"
+        );
+        showToast(`Day ${day} voucher claimed! Jaldi se milne aur treat ka plan banate hain 🎟️💋`, "💝");
+      } else {
+        progressState.claimedDays.splice(idx, 1);
+        sendNotification(
+          `Voucher Unclaimed - Day ${day}`,
+          `She unclaimed Day ${day} voucher: "${voucherTitle}"`,
+          "ticket",
+          "default"
+        );
+        showToast(`Day ${day} voucher unclaimed.`, "🎟️");
+      }
+
+      saveProgress();
+      syncModalButtons();
+      renderCalendar();
+    }
+
+    /**
+     * Toggle 'Dil Se Pasand ♥' Favorite
+     */
+    function toggleHeartCurrentDay() {
+      if (!activeModalDay) return;
+      const day = activeModalDay;
+      const item = SURPRISES.find((d) => d.day === day);
+      const dayLabel = item ? item.title : `Day ${day}`;
+
+      const idx = progressState.heartedDays.indexOf(day);
+      if (idx === -1) {
+        progressState.heartedDays.push(day);
+        sendNotification(
+          `Dil Se Pasand - Day ${day}!`,
+          `She marked ${dayLabel} as Dil Se Pasand ♥`,
+          "heart_eyes,revolving_hearts",
+          "high"
+        );
+        showToast("Dil Se Pasand ♥ mein save ho gaya!", "❤️");
+      } else {
+        progressState.heartedDays.splice(idx, 1);
+        sendNotification(
+          `Removed Dil Se Pasand - Day ${day}`,
+          `She removed Dil Se Pasand from ${dayLabel}`,
+          "broken_heart",
+          "default"
+        );
+        showToast("Dil Se Pasand ♥ se hata diya gaya.", "🤍");
+      }
+
+      saveProgress();
+      syncModalButtons();
+      renderCalendar();
+    }
+
+    /**
+     * Toggle Floating Rose Petals, Stardust & Bokeh Hearts Ambiance
+     */
+    function toggleAmbiance() {
+      ambianceEnabled = !ambianceEnabled;
+      const canvas = document.getElementById("romance-canvas");
+      const icon = document.getElementById("ambiance-icon");
+      const label = document.getElementById("ambiance-label");
+
+      if (ambianceEnabled) {
+        canvas.style.opacity = "1";
+        icon.textContent = "🌹";
+        label.textContent = "Petals & Glow: On";
+        showToast("Floating rose petals, stardust & bokeh hearts ON 🌹", "🌹");
+      } else {
+        canvas.style.opacity = "0";
+        icon.textContent = "🕯️";
+        label.textContent = "Petals & Glow: Off";
+        showToast("Floating rose petals, stardust & bokeh hearts OFF 🕯️", "🕯️");
+      }
+
+      sendNotification(
+        `Ambiance Toggle (${ambianceEnabled ? "ON" : "OFF"})`,
+        `She clicked the corner ambiance toggle — now ${ambianceEnabled ? "ON" : "OFF"}.`,
+        "rose,sparkles",
+        "default"
+      );
+    }
+
+    /**
+     * Global Click Listener: Sends a notification on ANY button or interactive element click
+     */
+    document.addEventListener("click", (event) => {
+      const target = event.target.closest("button, a, [role='button'], [data-notify-label]");
+      if (!target) return;
+
+      if (
+        target.dataset.doorDay ||
+        target.id === "ambiance-toggle-btn" ||
+        target.id === "modal-claim-btn" ||
+        target.id === "modal-heart-btn" ||
+        target.id === "modal-close-btn"
+      ) {
+        return;
+      }
+
+      const customLabel = target.dataset.notifyLabel;
+      const textLabel = (target.innerText || target.getAttribute("aria-label") || "Button Click")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 80);
+
+      sendNotification(
+        `Click: ${customLabel || textLabel}`,
+        `She clicked "${customLabel || textLabel}" on the Advent Calendar.`,
+        "point_up,heart",
+        "default"
+      );
+    });
+
+    /**
+     * Non-blocking Toast Banner
+     */
+    function showToast(message, icon = "✨") {
+      const toast = document.getElementById("romantic-toast");
+      const toastIcon = document.getElementById("toast-icon");
+      const toastMsg = document.getElementById("toast-message");
+
+      toastIcon.textContent = icon;
+      toastMsg.textContent = message;
+
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 3400);
+    }
+
+    /**
+     * Canvas 1: Floating Glowing Rose Petals, Warm Stardust & Bokeh Hearts
+     */
+    function initRomanticParticles() {
+      const canvas = document.getElementById("romance-canvas");
+      const ctx = canvas.getContext("2d");
+      let width = 0;
+      let height = 0;
+      let particles = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      function createParticle(randomY = true) {
+        const roll = Math.random();
+        const type = roll < 0.45 ? "petal" : roll < 0.78 ? "stardust" : "bokehHeart";
+        return {
+          type,
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : -24,
+          size:
+            type === "petal"
+              ? 7 + Math.random() * 8
+              : type === "bokehHeart"
+                ? 9 + Math.random() * 11
+                : 1.5 + Math.random() * 2.5,
+          speedY:
+            type === "petal"
+              ? 0.45 + Math.random() * 0.75
+              : type === "bokehHeart"
+                ? 0.25 + Math.random() * 0.45
+                : 0.15 + Math.random() * 0.35,
+          driftX: (Math.random() - 0.5) * 0.65,
+          swayPhase: Math.random() * Math.PI * 2,
+          swaySpeed: 0.01 + Math.random() * 0.02,
+          rotation: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.025,
+          alpha:
+            type === "petal"
+              ? 0.3 + Math.random() * 0.35
+              : type === "bokehHeart"
+                ? 0.14 + Math.random() * 0.18
+                : 0.35 + Math.random() * 0.55
+        };
+      }
+
+      function populate() {
+        const count = Math.min(65, Math.max(28, Math.floor((width * height) / 28000)));
+        particles = Array.from({length: count}, () => createParticle(true));
+      }
+
+      function drawPetal(p) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        ctx.globalAlpha = p.alpha;
+        ctx.shadowColor = "rgba(244, 151, 142, 0.55)";
+        ctx.shadowBlur = 8;
+        const grad = ctx.createLinearGradient(-p.size, -p.size, p.size, p.size);
+        grad.addColorStop(0, "#f4978e");
+        grad.addColorStop(0.6, "#d45d6e");
+        grad.addColorStop(1, "#801336");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(0, -p.size);
+        ctx.bezierCurveTo(p.size * 1.1, -p.size * 0.5, p.size * 0.9, p.size * 0.85, 0, p.size);
+        ctx.bezierCurveTo(-p.size * 0.9, p.size * 0.85, -p.size * 1.1, -p.size * 0.5, 0, -p.size);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawBokehHeart(p) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(Math.sin(p.swayPhase) * 0.2);
+        ctx.globalAlpha = p.alpha;
+        ctx.shadowColor = "rgba(244, 194, 184, 0.45)";
+        ctx.shadowBlur = 10;
+        const s = p.size * 0.55;
+        ctx.fillStyle = "rgba(244, 194, 184, 0.72)";
+        ctx.beginPath();
+        ctx.moveTo(0, s * 0.6);
+        ctx.bezierCurveTo(-s * 1.2, -s * 0.4, -s * 0.6, -s * 1.4, 0, -s * 0.55);
+        ctx.bezierCurveTo(s * 0.6, -s * 1.4, s * 1.2, -s * 0.4, 0, s * 0.6);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawStardust(p) {
+        ctx.save();
+        const twinkle = 0.5 + 0.5 * Math.sin(p.swayPhase * 2.2);
+        ctx.globalAlpha = p.alpha * twinkle;
+        ctx.fillStyle = "#ffe6a7";
+        ctx.shadowColor = "#f7dc9c";
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function frame() {
+        ctx.clearRect(0, 0, width, height);
+        if (ambianceEnabled) {
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.swayPhase += p.swaySpeed;
+            p.x += p.driftX + Math.sin(p.swayPhase) * 0.45;
+            p.y += p.speedY;
+            p.rotation += p.rotSpeed;
+
+            if (p.type === "petal") drawPetal(p);
+            else if (p.type === "bokehHeart") drawBokehHeart(p);
+            else drawStardust(p);
+
+            if (p.y > height + 30 || p.x < -40 || p.x > width + 40) {
+              particles[i] = createParticle(false);
+            }
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+
+      resize();
+      populate();
+      window.addEventListener("resize", () => {
+        resize();
+        populate();
+      });
+      requestAnimationFrame(frame);
+    }
+
+    /**
+     * Canvas 2: Confetti & Floating Heart Burst on First Door Opening
+     */
+    let burstItems = [];
+    let celebrationCtx = null;
+    let celebrationCanvas = null;
+
+    function initCelebrationSystem() {
+      celebrationCanvas = document.getElementById("celebration-canvas");
+      celebrationCtx = celebrationCanvas.getContext("2d");
+
+      function resizeBurst() {
+        celebrationCanvas.width = window.innerWidth;
+        celebrationCanvas.height = window.innerHeight;
+      }
+
+      resizeBurst();
+      window.addEventListener("resize", resizeBurst);
+
+      function renderBurst() {
+        celebrationCtx.clearRect(0, 0, celebrationCanvas.width, celebrationCanvas.height);
+        for (let i = burstItems.length - 1; i >= 0; i--) {
+          const b = burstItems[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vy += 0.08;
+          b.alpha -= 0.015;
+          b.rotation += b.vRot;
+
+          if (b.alpha <= 0) {
+            burstItems.splice(i, 1);
+            continue;
+          }
+
+          celebrationCtx.save();
+          celebrationCtx.globalAlpha = Math.max(0, b.alpha);
+          celebrationCtx.translate(b.x, b.y);
+          celebrationCtx.rotate(b.rotation);
+          if (b.kind === "confetti") {
+            celebrationCtx.fillStyle = b.color;
+            celebrationCtx.fillRect(-b.size * 0.5, -b.size * 0.28, b.size, b.size * 0.56);
+          } else {
+            celebrationCtx.font = `${b.size}px serif`;
+            celebrationCtx.textAlign = "center";
+            celebrationCtx.textBaseline = "middle";
+            celebrationCtx.fillText(b.glyph, 0, 0);
+          }
+          celebrationCtx.restore();
+        }
+        requestAnimationFrame(renderBurst);
+      }
+
+      requestAnimationFrame(renderBurst);
+    }
+
+    function triggerCelebrationBurst() {
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      const hearts = ["❤️", "💖", "💕", "🌹"];
+      const confettiColors = ["#f7dc9c", "#e89f92", "#ff758f", "#fff1d0", "#d47a6a"];
+
+      for (let i = 0; i < 40; i++) {
+        const angle = (Math.PI * 2 * i) / 40 + (Math.random() - 0.5) * 0.25;
+        const speed = 2.5 + Math.random() * 6.5;
+        const isHeart = i % 2 === 0;
+        burstItems.push({
+          kind: isHeart ? "heart" : "confetti",
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.2,
+          size: isHeart ? 16 + Math.random() * 10 : 8 + Math.random() * 7,
+          glyph: hearts[i % hearts.length],
+          color: confettiColors[i % confettiColors.length],
+          alpha: 1,
+          rotation: Math.random() * Math.PI,
+          vRot: (Math.random() - 0.5) * 0.16
+        });
+      }
+    }
+
+    /**
+     * Initialize UI & Ticker
+     */
+    loadProgress();
+    initRomanticParticles();
+    initCelebrationSystem();
+    renderCalendar();
+    updateDateAndCountdown();
+    setInterval(updateDateAndCountdown, 1000);
+  </script>
+</body>
+
+</html>
